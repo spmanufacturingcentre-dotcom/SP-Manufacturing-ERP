@@ -1,0 +1,21 @@
+.layout{
+  display:flex;
+  width:100%;
+  min-height:100vh;
+  background:#f1f5f9;
+}
+
+.main-content{
+  margin-left:260px;
+  width:calc(100% - 260px);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:#f1f5f9;
+}
+
+.page-content{
+  flex:1;
+  padding:20px;
+  overflow:auto;
+}
