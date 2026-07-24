@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useContext, useState } from "react";
 import { ERPContext } from "../context/ERPContext";
 import "./Purchase.css";
 
@@ -6,41 +6,41 @@ import "./Purchase.css";
 function Purchase(){
 
 
-const { products, addProduct, updateStock } = useContext(ERPContext);
+const {
+products,
+updateStock,
+purchases,
+setPurchases,
+addPurchase,
+suppliers
+}=useContext(ERPContext);
 
 
 
-const [purchases,setPurchases]=useState(
+const empty={
 
-JSON.parse(localStorage.getItem("purchases")) || []
-
-);
-
-
-
-const [editId,setEditId]=useState(null);
-
-
-
-const [form,setForm]=useState({
-
-invoice:"",
 supplier:"",
 product:"",
-quantity:"",
+qty:"",
 rate:"",
 paid:""
 
-});
+};
+
+
+const [purchase,setPurchase]=useState(empty);
+
+const [editId,setEditId]=useState(null);
+
 
 
 
 
 const handleChange=(e)=>{
 
-setForm({
+setPurchase({
 
-...form,
+...purchase,
 
 [e.target.name]:e.target.value
 
@@ -52,20 +52,19 @@ setForm({
 
 
 
+const total =
 
-const selectProduct=(name)=>{
+Number(purchase.qty || 0) *
 
-
-setForm({
-
-...form,
-
-product:name
-
-});
+Number(purchase.rate || 0);
 
 
-};
+
+const due =
+
+total -
+
+Number(purchase.paid || 0);
 
 
 
@@ -76,7 +75,7 @@ product:name
 const savePurchase=()=>{
 
 
-if(!form.product){
+if(!purchase.product){
 
 alert("Select Product");
 
@@ -86,167 +85,134 @@ return;
 
 
 
-const total=
 
-Number(form.quantity) *
+const productData = products.find(
 
-Number(form.rate);
+p=>p.id===Number(purchase.product)
 
-
-
-const purchase={
+);
 
 
-id:editId || Date.now(),
 
-...form,
 
-quantity:Number(form.quantity),
+if(!productData){
 
-rate:Number(form.rate),
+alert("Product not found");
 
-paid:Number(form.paid),
+return;
 
-total:total,
+}
 
-due:total-Number(form.paid)
+
+
+
+
+const data={
+
+id: editId || Date.now(),
+
+invoice:
+
+editId
+
+?
+
+purchases.find(x=>x.id===editId)?.invoice
+
+:
+
+"PUR-"+Date.now(),
+
+
+supplier:purchase.supplier,
+
+
+product:productData.name,
+
+
+productId:productData.id,
+
+
+qty:Number(purchase.qty),
+
+
+rate:Number(purchase.rate),
+
+
+total,
+
+
+paid:Number(purchase.paid),
+
+
+due,
+
+
+date:new Date().toLocaleDateString()
 
 };
 
 
-
-
-let updated;
 
 
 
 if(editId){
 
 
-updated=purchases.map(item=>
 
-item.id===editId ?
+setPurchases(
 
-purchase :
+purchases.map(item=>
+
+item.id===editId
+
+?
+
+data
+
+:
 
 item
 
-);
-
-
-
-}
-
-else{
-
-
-updated=[
-
-...purchases,
-
-purchase
-
-];
-
-
-
-
-// STOCK UPDATE
-
-
-const existingProduct=products.find(
-
-item=>
-
-item.name.toLowerCase() ===
-
-form.product.toLowerCase()
+)
 
 );
 
-
-
-if(existingProduct){
-
-
-updateStock(
-
-existingProduct.name,
-
-Number(form.quantity),
-
-"purchase"
-
-);
-
-
-}
-
-else{
-
-
-addProduct({
-
-id:Date.now(),
-
-name:form.product,
-
-code:"RM-"+Date.now(),
-
-category:"Raw Material",
-
-stock:Number(form.quantity),
-
-purchase:Number(form.rate),
-
-selling:0
-
-
-});
-
-
-}
-
-
-
-}
-
-
-
-
-
-setPurchases(updated);
-
-
-
-localStorage.setItem(
-
-"purchases",
-
-JSON.stringify(updated)
-
-);
-
-
-
-setForm({
-
-invoice:"",
-supplier:"",
-product:"",
-quantity:"",
-rate:"",
-paid:""
-
-});
 
 
 setEditId(null);
 
 
 
-};
+}
 
+else{
+
+
+addPurchase(data);
+
+
+
+updateStock(
+
+productData.id,
+
+Number(purchase.qty)
+
+);
+
+
+}
+
+
+
+
+
+setPurchase(empty);
+
+
+
+};
 
 
 
@@ -256,21 +222,20 @@ setEditId(null);
 const editPurchase=(item)=>{
 
 
-setForm({
-
-invoice:item.invoice,
+setPurchase({
 
 supplier:item.supplier,
 
-product:item.product,
+product:item.productId,
 
-quantity:item.quantity,
+qty:item.qty,
 
 rate:item.rate,
 
 paid:item.paid
 
 });
+
 
 
 setEditId(item.id);
@@ -283,32 +248,22 @@ setEditId(item.id);
 
 
 
+
 const deletePurchase=(id)=>{
 
 
-const updated=purchases.filter(
+setPurchases(
+
+purchases.filter(
 
 item=>item.id!==id
 
-);
-
-
-
-setPurchases(updated);
-
-
-
-localStorage.setItem(
-
-"purchases",
-
-JSON.stringify(updated)
+)
 
 );
 
 
 };
-
 
 
 
@@ -321,6 +276,7 @@ return(
 <div className="purchase">
 
 
+
 <h1>
 🛒 Purchase Management
 </h1>
@@ -328,105 +284,91 @@ return(
 
 
 
-<div className="purchaseForm">
-
-
-<input
-
-name="invoice"
-
-placeholder="Invoice No"
-
-value={form.invoice}
-
-onChange={handleChange}
-
-/>
+<div className="purchase-form">
 
 
 
-<input
+<select
 
 name="supplier"
 
-placeholder="Supplier Name"
-
-value={form.supplier}
+value={purchase.supplier}
 
 onChange={handleChange}
 
-/>
+>
 
 
-
-
-
-<div className="productSearch">
-
-
-<input
-
-name="product"
-
-placeholder="Search Product"
-
-value={form.product}
-
-onChange={handleChange}
-
-/>
-
-
+<option>
+Select Supplier
+</option>
 
 
 {
 
-form.product &&
+suppliers.map(item=>(
 
-products
-
-.filter(item=>
-
-item.name
-
-.toLowerCase()
-
-.includes(
-
-form.product.toLowerCase()
-
-)
-
-)
-
-.map(item=>(
-
-
-<div
+<option
 
 key={item.id}
-
-className="option"
-
-onClick={()=>selectProduct(item.name)}
 
 >
 
 {item.name}
 
-</div>
-
+</option>
 
 ))
-
 
 }
 
 
+</select>
 
-</div>
 
 
+
+
+
+
+<select
+
+name="product"
+
+value={purchase.product}
+
+onChange={handleChange}
+
+>
+
+
+<option>
+Select Product
+</option>
+
+
+{
+
+products.map(item=>(
+
+<option
+
+key={item.id}
+
+value={item.id}
+
+>
+
+{item.name}
+
+</option>
+
+))
+
+}
+
+
+</select>
 
 
 
@@ -434,16 +376,15 @@ onClick={()=>selectProduct(item.name)}
 
 <input
 
-name="quantity"
+name="qty"
 
 placeholder="Quantity"
 
-value={form.quantity}
+value={purchase.qty}
 
 onChange={handleChange}
 
 />
-
 
 
 
@@ -453,7 +394,7 @@ name="rate"
 
 placeholder="Rate"
 
-value={form.rate}
+value={purchase.rate}
 
 onChange={handleChange}
 
@@ -466,9 +407,9 @@ onChange={handleChange}
 
 name="paid"
 
-placeholder="Paid Amount"
+placeholder="Paid"
 
-value={form.paid}
+value={purchase.paid}
 
 onChange={handleChange}
 
@@ -478,17 +419,33 @@ onChange={handleChange}
 
 
 
+<div className="total-box">
+
+Total : ₹{total}
+
+<br/>
+
+Due : ₹{due}
+
+</div>
+
+
+
+
+
 <button onClick={savePurchase}>
 
 {
 
-editId ?
+editId
+
+?
 
 "Update Purchase"
 
 :
 
-"+ Add Purchase"
+"Save Purchase"
 
 }
 
@@ -501,11 +458,6 @@ editId ?
 
 
 
-
-
-
-
-<div className="tableBox">
 
 
 <table>
@@ -533,7 +485,6 @@ editId ?
 
 </tr>
 
-
 </thead>
 
 
@@ -555,7 +506,7 @@ purchases.map(item=>(
 
 <td>{item.product}</td>
 
-<td>{item.quantity}</td>
+<td>{item.qty}</td>
 
 <td>₹{item.total}</td>
 
@@ -564,19 +515,21 @@ purchases.map(item=>(
 <td>₹{item.due}</td>
 
 
-
 <td>
 
 
 <button
 
+className="edit"
+
 onClick={()=>editPurchase(item)}
 
 >
 
-✏ Edit
+Edit
 
 </button>
+
 
 
 
@@ -586,10 +539,9 @@ onClick={()=>deletePurchase(item.id)}
 
 >
 
-🗑 Delete
+Delete
 
 </button>
-
 
 
 </td>
@@ -604,25 +556,20 @@ onClick={()=>deletePurchase(item.id)}
 }
 
 
-
 </tbody>
 
 
 </table>
 
 
-</div>
-
-
 
 </div>
 
 
-);
+)
 
 
 }
-
 
 
 export default Purchase;

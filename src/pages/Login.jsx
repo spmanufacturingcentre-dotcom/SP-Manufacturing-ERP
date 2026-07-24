@@ -1,112 +1,232 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Login.css";
 
-function Login() {
 
-  const navigate = useNavigate();
+function Login(){
 
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
 
-  const handleLogin = () => {
+const navigate = useNavigate();
 
-    if (username === "admin" && password === "admin") {
 
-      localStorage.setItem("login", "true");
 
-      navigate("/dashboard");
+const [username,setUsername]=useState("");
 
-    } else {
+const [password,setPassword]=useState("");
 
-      alert("Wrong Username or Password");
+const [error,setError]=useState("");
 
-    }
 
-  };
 
-  return (
 
-    <div style={styles.container}>
 
-      <div style={styles.box}>
 
-        <h1>SP Manufacturing ERP</h1>
+const handleLogin=(e)=>{
 
-        <p>Admin Login</p>
 
-        <input
-          type="text"
-          placeholder="Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          style={styles.input}
-        />
+e.preventDefault();
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={styles.input}
-        />
 
-        <button
-          onClick={handleLogin}
-          style={styles.button}
-        >
-          Login
-        </button>
 
-      </div>
+/*
+ Default Login
 
-    </div>
+ Username:
+ admin
 
-  );
+ Password:
+ 123456
+
+*/
+
+
+if(
+username==="admin" &&
+password==="123456"
+){
+
+
+localStorage.setItem(
+"isLoggedIn",
+"true"
+);
+
+
+
+localStorage.setItem(
+"user",
+username
+);
+
+
+
+navigate("/dashboard");
+
 
 }
 
-const styles = {
+else{
 
-  container: {
-    height: "100vh",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    background: "#f1f5f9"
-  },
 
-  box: {
-    width: "360px",
-    background: "#fff",
-    padding: "35px",
-    borderRadius: "15px",
-    boxShadow: "0 10px 30px rgba(0,0,0,.1)",
-    textAlign: "center"
-  },
+setError(
+"Invalid Username or Password"
+);
 
-  input: {
-    width: "100%",
-    padding: "12px",
-    marginTop: "15px",
-    border: "1px solid #cbd5e1",
-    borderRadius: "8px",
-    fontSize: "15px",
-    boxSizing: "border-box"
-  },
 
-  button: {
-    width: "100%",
-    marginTop: "20px",
-    padding: "12px",
-    border: "none",
-    borderRadius: "8px",
-    background: "#2563eb",
-    color: "#fff",
-    fontSize: "16px",
-    fontWeight: "600",
-    cursor: "pointer"
-  }
+}
+
+
 
 };
+
+
+
+
+
+
+
+return(
+
+
+<div className="login-page">
+
+
+
+<div className="login-box">
+
+
+<h1>
+
+SP Manufacturing ERP
+
+</h1>
+
+
+<h3>
+
+Administrator Login
+
+</h3>
+
+
+
+
+
+<form onSubmit={handleLogin}>
+
+
+
+<input
+
+
+type="text"
+
+placeholder="Username"
+
+
+value={username}
+
+
+onChange={
+e=>setUsername(e.target.value)
+}
+
+
+/>
+
+
+
+
+
+
+<input
+
+
+type="password"
+
+placeholder="Password"
+
+
+value={password}
+
+
+onChange={
+e=>setPassword(e.target.value)
+}
+
+
+/>
+
+
+
+
+
+
+{
+
+error &&
+
+<p className="login-error">
+
+{error}
+
+</p>
+
+}
+
+
+
+
+
+<button type="submit">
+
+Login
+
+</button>
+
+
+
+
+</form>
+
+
+
+
+
+
+<div className="login-demo">
+
+
+Demo Login
+
+<br/>
+
+Username:
+<b>admin</b>
+
+<br/>
+
+Password:
+<b>123456</b>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+);
+
+
+}
+
+
 
 export default Login;

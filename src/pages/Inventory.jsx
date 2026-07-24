@@ -1,25 +1,39 @@
 import { useContext, useState } from "react";
 import { ERPContext } from "../context/ERPContext";
+
 import "./Inventory.css";
 
 
 function Inventory(){
 
 
-const {products, addProduct, setProducts}=useContext(ERPContext);
+const {
+products,
+addProduct,
+setProducts
+
+}=useContext(ERPContext);
 
 
 
-const [form,setForm]=useState({
+const [search,setSearch]=useState("");
+
+
+
+const emptyProduct={
 
 name:"",
 code:"",
 category:"",
 stock:"",
 purchase:"",
-selling:""
+sale:""
 
-});
+};
+
+
+
+const [product,setProduct]=useState(emptyProduct);
 
 
 
@@ -27,11 +41,13 @@ const [editId,setEditId]=useState(null);
 
 
 
+
+
 const handleChange=(e)=>{
 
-setForm({
+setProduct({
 
-...form,
+...product,
 
 [e.target.name]:e.target.value
 
@@ -42,38 +58,60 @@ setForm({
 
 
 
+
+
 const saveProduct=()=>{
 
 
-const product={
+if(!product.name){
 
+alert("Product name required");
 
-id: editId || Date.now(),
+return;
 
-...form,
+}
 
-stock:Number(form.stock),
-
-purchase:Number(form.purchase),
-
-selling:Number(form.selling)
-
-};
-
-
-
-let updated;
 
 
 
 if(editId){
 
 
-updated = products.map(item=>
 
-item.id===editId ? product : item
+const updated=products.map(item=>
+
+item.id===editId
+
+?
+
+{
+
+...product,
+
+id:editId,
+
+stock:Number(product.stock),
+
+purchase:Number(product.purchase),
+
+sale:Number(product.sale)
+
+}
+
+:
+
+item
+
 
 );
+
+
+
+setProducts(updated);
+
+
+setEditId(null);
+
 
 
 }
@@ -81,49 +119,32 @@ item.id===editId ? product : item
 else{
 
 
-updated=[
+addProduct({
 
-...products,
+...product,
 
-product
+id:Date.now(),
 
-];
+stock:Number(product.stock),
+
+purchase:Number(product.purchase),
+
+sale:Number(product.sale)
+
+});
 
 
 }
 
 
 
-setProducts(updated);
+setProduct(emptyProduct);
 
-
-
-localStorage.setItem(
-
-"products",
-
-JSON.stringify(updated)
-
-);
-
-
-
-setForm({
-
-name:"",
-code:"",
-category:"",
-stock:"",
-purchase:"",
-selling:""
-
-});
-
-
-setEditId(null);
 
 
 };
+
+
 
 
 
@@ -132,7 +153,7 @@ setEditId(null);
 const editProduct=(item)=>{
 
 
-setForm({
+setProduct({
 
 name:item.name,
 
@@ -144,7 +165,7 @@ stock:item.stock,
 
 purchase:item.purchase,
 
-selling:item.selling
+sale:item.sale
 
 });
 
@@ -158,30 +179,37 @@ setEditId(item.id);
 
 
 
+
 const deleteProduct=(id)=>{
 
 
-const updated = products.filter(
+const data=products.filter(
 
 item=>item.id!==id
 
 );
 
 
-setProducts(updated);
-
-
-
-localStorage.setItem(
-
-"products",
-
-JSON.stringify(updated)
-
-);
+setProducts(data);
 
 
 };
+
+
+
+
+
+
+const filteredProducts=products.filter(item=>
+
+item.name
+?.toLowerCase()
+.includes(
+search.toLowerCase()
+)
+
+);
+
 
 
 
@@ -193,27 +221,30 @@ return(
 <div className="inventory">
 
 
-<h1>📦 Inventory Management</h1>
+
+<h1>
+📦 Inventory Management
+</h1>
 
 
 
 
-<div className="productForm">
+
+<div className="inventory-form">
 
 
 <input
 name="name"
 placeholder="Product Name"
-value={form.name}
+value={product.name}
 onChange={handleChange}
 />
-
 
 
 <input
 name="code"
 placeholder="Product Code"
-value={form.code}
+value={product.code}
 onChange={handleChange}
 />
 
@@ -222,7 +253,7 @@ onChange={handleChange}
 <input
 name="category"
 placeholder="Category"
-value={form.category}
+value={product.category}
 onChange={handleChange}
 />
 
@@ -230,8 +261,8 @@ onChange={handleChange}
 
 <input
 name="stock"
-placeholder="Stock Quantity"
-value={form.stock}
+placeholder="Stock Qty"
+value={product.stock}
 onChange={handleChange}
 />
 
@@ -240,28 +271,31 @@ onChange={handleChange}
 <input
 name="purchase"
 placeholder="Purchase Price"
-value={form.purchase}
+value={product.purchase}
 onChange={handleChange}
 />
 
 
 
 <input
-name="selling"
+name="sale"
 placeholder="Selling Price"
-value={form.selling}
+value={product.sale}
 onChange={handleChange}
 />
+
 
 
 
 <button onClick={saveProduct}>
 
 {
-editId ? "Update Product" : "+ Add Product"
+editId ? "Update Product" : "Add Product"
 }
 
 </button>
+
+
 
 
 </div>
@@ -270,7 +304,23 @@ editId ? "Update Product" : "+ Add Product"
 
 
 
-<div className="tableBox">
+
+
+<input
+
+className="search"
+
+placeholder="Search Product..."
+
+value={search}
+
+onChange={(e)=>setSearch(e.target.value)}
+
+/>
+
+
+
+
 
 
 <table>
@@ -282,7 +332,7 @@ editId ? "Update Product" : "+ Add Product"
 
 <th>Code</th>
 
-<th>Product</th>
+<th>Name</th>
 
 <th>Category</th>
 
@@ -290,9 +340,7 @@ editId ? "Update Product" : "+ Add Product"
 
 <th>Purchase</th>
 
-<th>Selling</th>
-
-<th>Status</th>
+<th>Sale</th>
 
 <th>Action</th>
 
@@ -307,7 +355,7 @@ editId ? "Update Product" : "+ Add Product"
 
 {
 
-products.map(item=>(
+filteredProducts.map(item=>(
 
 
 <tr key={item.id}>
@@ -323,41 +371,7 @@ products.map(item=>(
 
 <td>₹{item.purchase}</td>
 
-<td>₹{item.selling}</td>
-
-
-
-<td>
-
-
-{
-
-item.stock > 20 ?
-
-<span className="green">
-Available
-</span>
-
-:
-
-item.stock > 0 ?
-
-<span className="yellow">
-Low Stock
-</span>
-
-:
-
-<span className="red">
-Out Stock
-</span>
-
-
-}
-
-
-</td>
-
+<td>₹{item.sale}</td>
 
 
 <td>
@@ -365,11 +379,13 @@ Out Stock
 
 <button
 
+className="edit"
+
 onClick={()=>editProduct(item)}
 
 >
 
-✏ Edit
+Edit
 
 </button>
 
@@ -381,7 +397,7 @@ onClick={()=>deleteProduct(item.id)}
 
 >
 
-🗑 Delete
+Delete
 
 </button>
 
@@ -398,24 +414,20 @@ onClick={()=>deleteProduct(item.id)}
 }
 
 
+
 </tbody>
 
 
 </table>
 
 
-</div>
-
-
 
 </div>
 
 
-);
-
+)
 
 }
-
 
 
 export default Inventory;

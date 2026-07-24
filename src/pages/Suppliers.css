@@ -1,0 +1,225 @@
+.supplier-page{
+
+padding:25px;
+background:#f4f7fb;
+min-height:100vh;
+font-family:"Segoe UI",Arial,sans-serif;
+
+}
+
+
+
+.supplier-page h2{
+
+background:linear-gradient(135deg,#2563eb,#1e40af);
+color:white;
+padding:18px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+margin-bottom:25px;
+
+}
+
+
+
+
+.supplier-form{
+
+background:white;
+padding:25px;
+border-radius:15px;
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+margin-bottom:20px;
+
+}
+
+
+
+
+
+.supplier-form input,
+.supplier-form textarea{
+
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+outline:none;
+font-size:14px;
+
+}
+
+
+
+.supplier-form textarea{
+
+height:45px;
+resize:none;
+
+}
+
+
+
+
+.supplier-form input:focus,
+.supplier-form textarea:focus{
+
+border-color:#2563eb;
+
+}
+
+
+
+
+
+.supplier-form button{
+
+background:#16a34a;
+color:white;
+border:none;
+border-radius:8px;
+padding:12px;
+font-weight:600;
+cursor:pointer;
+
+}
+
+
+
+
+.supplier-form button:hover{
+
+background:#15803d;
+
+}
+
+
+
+
+
+.search-box{
+
+width:300px;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+margin-bottom:20px;
+
+}
+
+
+
+
+
+table{
+
+width:100%;
+background:white;
+border-collapse:collapse;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+}
+
+
+
+
+
+table th{
+
+background:#1e293b;
+color:white;
+padding:14px;
+
+}
+
+
+
+
+
+table td{
+
+padding:13px;
+text-align:center;
+border-bottom:1px solid #e2e8f0;
+
+}
+
+
+
+
+
+table tr:hover{
+
+background:#f8fafc;
+
+}
+
+
+
+
+
+table button{
+
+background:#dc2626;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+
+
+
+table button:hover{
+
+background:#b91c1c;
+
+}
+
+
+
+
+
+@media(max-width:1000px){
+
+.supplier-form{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+
+
+
+@media(max-width:600px){
+
+.supplier-form{
+
+grid-template-columns:1fr;
+
+}
+
+
+.search-box{
+
+width:100%;
+
+}
+
+
+table{
+
+display:block;
+overflow-x:auto;
+
+}
+
+}

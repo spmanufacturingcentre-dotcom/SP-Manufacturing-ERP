@@ -1,46 +1,95 @@
 import { NavLink } from "react-router-dom";
+
 import "./Sidebar.css";
 
-const menus = [
-  { name: "Dashboard", path: "/dashboard", icon: "🏠" },
-  { name: "Inventory", path: "/inventory", icon: "📦" },
-  { name: "Purchase", path: "/purchase", icon: "🛒" },
-  { name: "Sales", path: "/sales", icon: "💰" },
-  { name: "Customers", path: "/customers", icon: "👥" },
-  { name: "Suppliers", path: "/suppliers", icon: "🚚" },
-  { name: "Employees", path: "/employees", icon: "👨‍💼" },
-  { name: "Reports", path: "/reports", icon: "📊" },
-  { name: "Settings", path: "/settings", icon: "⚙️" },
-];
 
-function Sidebar() {
-  return (
-    <aside className="sidebar">
-      <div className="sidebar-logo">
-        <h2>SP ERP</h2>
-        <p>Manufacturing ERP</p>
-      </div>
+function Sidebar(){
 
-      <nav className="sidebar-menu">
-        {menus.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            className={({ isActive }) =>
-              isActive ? "menu-item active" : "menu-item"
-            }
-          >
-            <span className="menu-icon">{item.icon}</span>
-            <span>{item.name}</span>
-          </NavLink>
-        ))}
-      </nav>
 
-      <div className="sidebar-footer">
-        <small>Version 2.0</small>
-      </div>
-    </aside>
-  );
+return(
+
+<div className="sidebar">
+
+
+<h2>
+SP ERP
+</h2>
+
+
+<p className="title">
+Manufacturing
+</p>
+
+
+
+<nav>
+
+
+<NavLink to="/dashboard">
+📊 Dashboard
+</NavLink>
+
+
+
+<NavLink to="/sales">
+💰 Sales
+</NavLink>
+
+
+
+<NavLink to="/purchase">
+🛒 Purchase
+</NavLink>
+
+
+
+<NavLink to="/inventory">
+📦 Inventory
+</NavLink>
+
+
+
+<NavLink to="/customers">
+👥 Customer
+</NavLink>
+
+
+
+<NavLink to="/suppliers">
+🚚 Supplier
+</NavLink>
+
+
+
+<NavLink to="/employees">
+👨‍💼 Employee
+</NavLink>
+
+
+
+<NavLink to="/reports">
+📈 Reports
+</NavLink>
+
+
+
+<NavLink to="/settings">
+⚙️ Settings
+</NavLink>
+
+
+
+</nav>
+
+
+
+</div>
+
+
+)
+
+
 }
+
 
 export default Sidebar;

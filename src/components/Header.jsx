@@ -1,47 +1,77 @@
-import "./Header.css";
+import {useNavigate} from "react-router-dom";
 
-function Header() {
-  return (
-    <header className="header">
 
-      <div className="header-left">
-        <h2>SP Manufacturing ERP</h2>
-        <p>Manufacturing Management System</p>
-      </div>
+function Header(){
 
-      <div className="header-right">
 
-        <button className="notification-btn">
-          🔔
-        </button>
+const navigate = useNavigate();
 
-        <div className="admin-info">
 
-          <div className="avatar">
-            A
-          </div>
 
-          <div>
-            <h4>Admin</h4>
-            <span>Administrator</span>
-          </div>
+const logout=()=>{
 
-        </div>
 
-        <button
-          className="logout-btn"
-          onClick={() => {
-            localStorage.removeItem("login");
-            window.location.href = "/";
-          }}
-        >
-          Logout
-        </button>
+localStorage.removeItem("isLogin");
 
-      </div>
+localStorage.removeItem("user");
 
-    </header>
-  );
+
+navigate("/");
+
+
+};
+
+
+
+return(
+
+
+<div className="header">
+
+
+<div>
+
+
+<h3>
+SP Manufacturing ERP
+</h3>
+
+
+</div>
+
+
+
+<div className="profile">
+
+
+<span>
+🔔
+</span>
+
+
+<span>
+Admin
+</span>
+
+
+<button onClick={logout}>
+
+Logout
+
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+)
+
+
 }
+
 
 export default Header;

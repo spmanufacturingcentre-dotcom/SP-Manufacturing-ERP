@@ -1,11 +1,19 @@
 .purchase{
 
-padding:30px;
+width:100%;
 
 }
 
 
+/* Title */
+
 .purchase h1{
+
+font-size:28px;
+
+font-weight:700;
+
+color:#1e293b;
 
 margin-bottom:25px;
 
@@ -13,39 +21,87 @@ margin-bottom:25px;
 
 
 
-.purchaseForm{
+/* FORM */
+
+.purchase-form{
 
 background:white;
 
 padding:25px;
 
-border-radius:15px;
+border-radius:16px;
 
-display:flex;
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
 
 gap:15px;
 
-flex-wrap:wrap;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
 
-box-shadow:0 5px 20px rgba(0,0,0,0.08);
+margin-bottom:25px;
 
 }
 
 
 
-.purchaseForm input{
+.purchase-form input,
 
-padding:12px;
+.purchase-form select{
 
-border:1px solid #ddd;
+height:45px;
+
+padding:0 15px;
+
+border:1px solid #cbd5e1;
 
 border-radius:8px;
 
+font-size:15px;
+
+outline:none;
+
+background:white;
+
 }
 
 
 
-.purchaseForm button{
+.purchase-form input:focus,
+
+.purchase-form select:focus{
+
+border-color:#2563eb;
+
+}
+
+
+
+/* Total Box */
+
+.total-box{
+
+background:#f1f5f9;
+
+padding:12px;
+
+border-radius:8px;
+
+font-weight:600;
+
+color:#1e293b;
+
+line-height:25px;
+
+}
+
+
+
+/* SAVE BUTTON */
+
+.purchase-form button{
+
+height:45px;
 
 background:#16a34a;
 
@@ -53,9 +109,11 @@ color:white;
 
 border:none;
 
-padding:12px 25px;
-
 border-radius:8px;
+
+font-size:16px;
+
+font-weight:600;
 
 cursor:pointer;
 
@@ -63,19 +121,15 @@ cursor:pointer;
 
 
 
-.tableBox{
+.purchase-form button:hover{
 
-margin-top:30px;
-
-background:white;
-
-padding:20px;
-
-border-radius:15px;
+background:#15803d;
 
 }
 
 
+
+/* TABLE */
 
 table{
 
@@ -83,15 +137,33 @@ width:100%;
 
 border-collapse:collapse;
 
+background:white;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+
+
+thead{
+
+background:#1e293b;
+
 }
 
 
 
 th{
 
-background:#f1f5f9;
+color:white;
 
 padding:15px;
+
+text-align:left;
 
 }
 
@@ -99,59 +171,124 @@ padding:15px;
 
 td{
 
-padding:15px;
+padding:14px 15px;
 
-border-bottom:1px solid #eee;
+border-bottom:1px solid #e2e8f0;
 
-}
-
-
-
-.paid{
-
-background:#dcfce7;
-
-color:#166534;
-
-padding:6px 12px;
-
-border-radius:20px;
+color:#334155;
 
 }
 
 
 
-.due{
+tbody tr:hover{
 
-background:#fee2e2;
-
-color:#991b1b;
-
-padding:6px 12px;
-
-border-radius:20px;
+background:#f8fafc;
 
 }
-.productSearch{
-position:relative;
-}
 
 
-.productSearch input{
-padding:12px;
-border:1px solid #ddd;
-border-radius:8px;
-}
 
+/* ACTION BUTTON */
 
-.option{
-background:white;
-padding:10px;
-border:1px solid #ddd;
+td button{
+
+border:none;
+
+padding:8px 14px;
+
+border-radius:6px;
+
+color:white;
+
 cursor:pointer;
+
+font-size:14px;
+
 }
 
 
-.option:hover{
-background:#f1f5f9;
+
+td button.edit{
+
+background:#2563eb;
+
+margin-right:8px;
+
+}
+
+
+
+td button.edit:hover{
+
+background:#1d4ed8;
+
+}
+
+
+
+td button:not(.edit){
+
+background:#dc2626;
+
+}
+
+
+
+td button:not(.edit):hover{
+
+background:#b91c1c;
+
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+
+.purchase-form{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+
+}
+
+
+
+@media(max-width:700px){
+
+
+.purchase h1{
+
+font-size:22px;
+
+}
+
+
+
+.purchase-form{
+
+grid-template-columns:1fr;
+
+padding:18px;
+
+}
+
+
+
+table{
+
+display:block;
+
+overflow-x:auto;
+
+white-space:nowrap;
+
+}
+
+
 }

@@ -1,61 +1,132 @@
-.sales{
+.sales-container{
 
-padding:30px;
+padding:25px;
+
+background:#f1f5f9;
+
+min-height:100vh;
+
+font-family:"Segoe UI",sans-serif;
 
 }
 
 
-.sales h1{
+
+
+
+.sales-header{
+
+background:linear-gradient(135deg,#16a34a,#065f46);
+
+color:white;
+
+padding:25px;
+
+border-radius:18px;
 
 margin-bottom:25px;
 
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+
 }
 
 
 
-.salesForm{
+.sales-header h2{
+
+margin:0;
+
+font-size:28px;
+
+}
+
+
+
+.sales-header p{
+
+margin-top:8px;
+
+opacity:.9;
+
+}
+
+
+
+
+
+
+
+.sales-card{
 
 background:white;
 
 padding:25px;
 
-border-radius:15px;
+border-radius:18px;
 
-display:flex;
+margin-bottom:20px;
 
-gap:15px;
-
-flex-wrap:wrap;
-
-box-shadow:0 5px 20px rgba(0,0,0,0.08);
+box-shadow:0 5px 15px rgba(0,0,0,.08);
 
 }
 
 
 
-.salesForm input{
 
-padding:12px;
 
-border:1px solid #ddd;
+.sales-card h3{
 
-border-radius:8px;
+color:#334155;
+
+margin-bottom:18px;
 
 }
 
 
 
-.salesForm button{
 
-background:#2563eb;
+
+
+
+.sales-card input,
+
+.sales-card select,
+
+.total-box input{
+
+width:100%;
+
+padding:13px;
+
+margin-bottom:15px;
+
+border:1px solid #cbd5e1;
+
+border-radius:10px;
+
+font-size:15px;
+
+}
+
+
+
+
+
+.sales-card button,
+
+.save-sale{
+
+background:#16a34a;
 
 color:white;
 
 border:none;
 
-padding:12px 25px;
+padding:12px 22px;
 
-border-radius:8px;
+border-radius:10px;
+
+font-weight:bold;
 
 cursor:pointer;
 
@@ -63,9 +134,84 @@ cursor:pointer;
 
 
 
-.tableBox{
+.sales-card button:hover,
 
-margin-top:30px;
+.save-sale:hover{
+
+background:#15803d;
+
+}
+
+
+
+
+
+
+
+
+.sales-container table{
+
+width:100%;
+
+background:white;
+
+border-collapse:collapse;
+
+margin:25px 0;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+
+
+
+
+.sales-container th{
+
+background:#065f46;
+
+color:white;
+
+padding:14px;
+
+}
+
+
+
+
+
+.sales-container td{
+
+padding:12px;
+
+text-align:center;
+
+border-bottom:1px solid #e2e8f0;
+
+}
+
+
+
+
+
+.sales-container tr:hover{
+
+background:#f8fafc;
+
+}
+
+
+
+
+
+
+
+.total-box{
 
 background:white;
 
@@ -73,92 +219,110 @@ padding:20px;
 
 border-radius:15px;
 
-box-shadow:0 5px 20px rgba(0,0,0,0.08);
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+margin-bottom:25px;
 
 }
 
 
 
-table{
-
-width:100%;
-
-border-collapse:collapse;
-
-}
 
 
+.total-box h3{
 
-th{
-
-background:#f1f5f9;
-
-padding:15px;
-
-text-align:left;
+color:#0f172a;
 
 }
 
 
 
-td{
 
-padding:15px;
 
-border-bottom:1px solid #eee;
+
+
+.total-box input{
+
+max-width:300px;
 
 }
 
 
 
-button{
 
-margin-right:8px;
 
-padding:6px 12px;
+
+
+.sales-container table button{
 
 border:none;
 
-border-radius:6px;
+padding:8px 12px;
 
-cursor:pointer;
-
-}
-.productSearch{
-
-position:relative;
-
-}
-
-
-.productSearch input{
-
-padding:12px;
-
-border:1px solid #ddd;
+margin:3px;
 
 border-radius:8px;
 
-}
-
-
-
-.option{
-
-background:white;
-
-padding:10px;
-
-border:1px solid #ddd;
-
 cursor:pointer;
 
+font-weight:600;
+
 }
 
 
 
-.option:hover{
 
-background:#f1f5f9;
+
+.sales-container table button:first-child{
+
+background:#2563eb;
+
+color:white;
+
+}
+
+
+
+.sales-container table button:nth-child(2){
+
+background:#facc15;
+
+}
+
+
+
+.sales-container table button:nth-child(3){
+
+background:#dc2626;
+
+color:white;
+
+}
+
+
+
+
+
+
+
+@media(max-width:800px){
+
+
+.sales-container{
+
+padding:15px;
+
+}
+
+
+
+.sales-container table{
+
+display:block;
+
+overflow-x:auto;
+
+}
+
 
 }

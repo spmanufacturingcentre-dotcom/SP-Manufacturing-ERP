@@ -1,124 +1,169 @@
 import { useContext } from "react";
 import { ERPContext } from "../context/ERPContext";
+
 import "./Dashboard.css";
 
-function Dashboard() {
 
-  const { products = [] } = useContext(ERPContext);
+function Dashboard(){
 
-  const totalProducts = products.length;
 
-  const totalStock = products.reduce(
-    (sum, item) => sum + Number(item.stock || 0),
-    0
-  );
+const context = useContext(ERPContext);
 
-  const lowStock = products.filter(
-    (item) => Number(item.stock) <= 10
-  ).length;
 
-  return (
-    <div className="dashboard">
 
-      <div className="page-title">
-        <h1>Dashboard</h1>
-        <p>Welcome back, Admin 👋</p>
-      </div>
+const products = context?.products || [];
 
-      <div className="cards">
+const sales = JSON.parse(
+localStorage.getItem("sales")
+) || [];
 
-        <div className="card blue">
-          <h3>Total Products</h3>
-          <h2>{totalProducts}</h2>
-          <span>Products Available</span>
-        </div>
 
-        <div className="card green">
-          <h3>Total Stock</h3>
-          <h2>{totalStock}</h2>
-          <span>Items in Inventory</span>
-        </div>
+const purchases = JSON.parse(
+localStorage.getItem("purchases")
+) || [];
 
-        <div className="card orange">
-          <h3>Low Stock</h3>
-          <h2>{lowStock}</h2>
-          <span>Need Reorder</span>
-        </div>
 
-        <div className="card purple">
-          <h3>Today's Sales</h3>
-          <h2>₹0</h2>
-          <span>Coming Soon</span>
-        </div>
+const customers = JSON.parse(
+localStorage.getItem("customers")
+) || [];
 
-      </div>
 
-      <div className="dashboard-table">
 
-        <div className="table-box">
 
-          <h3>Recent Products</h3>
+const totalSales = sales.reduce(
+(sum,item)=>sum + Number(item.total || 0),
+0
+);
 
-          <table>
 
-            <thead>
-              <tr>
-                <th>Code</th>
-                <th>Product</th>
-                <th>Stock</th>
-                <th>Status</th>
-              </tr>
-            </thead>
+const totalPurchase = purchases.reduce(
+(sum,item)=>sum + Number(item.total || 0),
+0
+);
 
-            <tbody>
 
-              {products.length === 0 ? (
 
-                <tr>
-                  <td colSpan="4" align="center">
-                    No Products Found
-                  </td>
-                </tr>
+return(
 
-              ) : (
 
-                products.slice(0, 8).map((item, index) => (
+<div className="dashboard">
 
-                  <tr key={index}>
-                    <td>{item.code}</td>
-                    <td>{item.name}</td>
-                    <td>{item.stock}</td>
 
-                    <td>
+<h1>
+📊 SP Manufacturing ERP Dashboard
+</h1>
 
-                      {Number(item.stock) > 10 ? (
-                        <span className="available">
-                          Available
-                        </span>
-                      ) : (
-                        <span className="low">
-                          Low Stock
-                        </span>
-                      )}
 
-                    </td>
 
-                  </tr>
+<div className="dashboard-cards">
 
-                ))
 
-              )}
 
-            </tbody>
+<div className="dash-card blue">
 
-          </table>
+<h3>
+💰 Total Sales
+</h3>
 
-        </div>
+<h2>
+₹{totalSales}
+</h2>
 
-      </div>
+<p>
+All sales records
+</p>
 
-    </div>
-  );
+</div>
+
+
+
+
+<div className="dash-card green">
+
+<h3>
+🛒 Total Purchase
+</h3>
+
+<h2>
+₹{totalPurchase}
+</h2>
+
+<p>
+All purchase records
+</p>
+
+</div>
+
+
+
+
+<div className="dash-card orange">
+
+<h3>
+📦 Total Products
+</h3>
+
+<h2>
+{products.length}
+</h2>
+
+<p>
+Inventory items
+</p>
+
+</div>
+
+
+
+
+<div className="dash-card purple">
+
+<h3>
+👥 Customers
+</h3>
+
+<h2>
+{customers.length}
+</h2>
+
+<p>
+Registered customers
+</p>
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+<div className="dashboard-box">
+
+
+<h2>
+Welcome Admin 👋
+</h2>
+
+
+<p>
+SP Manufacturing ERP - Manufacturing Management System
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+)
+
 }
+
 
 export default Dashboard;
